@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curbside — Valet Ticket Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">VP</div>
+    <div>
+      <h1>Curbside Valet Desk</h1>
+      <p>Ticket &amp; retrieval log — <span id="clock"></span></p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num" id="statParked">0</div><div class="lbl">Parked</div></div>
+    <div class="stat"><div class="num" id="statAvail">60</div><div class="lbl">Open spots</div></div>
+    <div class="stat"><div class="num" id="statToday">0</div><div class="lbl">Served today</div></div>
+  </div>
+</header>
+
+<main>
+  <!-- CHECK-IN PANEL -->
+  <section class="panel">
+    <h2 class="panel-title">Write a ticket</h2>
+    <form id="checkinForm">
+      <label for="cName">Guest name</label>
+      <input id="cName" placeholder="Full name" required>
+
+      <label for="cPhone">Phone</label>
+      <input id="cPhone" placeholder="+25412345678" required>
+
+      <div class="row2">
+        <div>
+          <label for="cMake">Make &amp; model</label>
+          <input id="cMake" placeholder="Toyota Camry" required>
+        </div>
+        <div>
+          <label for="cColor">Color</label>
+          <input id="cColor" placeholder="Black" required>
+        </div>
+      </div>
+
+      <label for="cPlate">License plate</label>
+      <input id="cPlate" placeholder="ABC-1234" required style="text-transform:uppercase;">
+
+      <label for="cRate">Rate plan</label>
+      <select id="cRate">
+        <option value="8">Standard — $8/hr</option>
+        <option value="12">Valet Plus — $12/hr</option>
+        <option value="20">Event Flat — $20/hr</option>
+      </select>
+
+      <button type="submit" class="btn-primary" id="submitBtn">Issue ticket &amp; assign spot</button>
+      <p class="form-note">A spot is auto-assigned from the 60-space garage. The guest's stub and the attendant's stub share one ticket number.</p>
+    </form>
+  </section>
+
+  <!-- ACTIVE TICKETS PANEL -->
+  <section class="panel">
+    <h2 class="panel-title">Vehicles on the floor</h2>
+    <div class="search-wrap">
+      <input id="searchBox" placeholder="Search by name, plate, or ticket number…">
+      <button class="btn-ghost" id="clearSearch">Clear</button>
+    </div>
+    <div class="ticket-grid" id="ticketGrid"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
